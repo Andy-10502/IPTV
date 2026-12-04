@@ -1,0 +1,10 @@
+{
+  "name": "CineStream",
+  "description": "Curated live TV & movie streaming guide powered by iptv-org — Hollywood & English movies, English channels, Indian, Telugu, and Hindi live channels.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

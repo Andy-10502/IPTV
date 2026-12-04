@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-cinema-bg: #0B0C10;
+  --color-cinema-surface: #14161D;
+  --color-cinema-elevated: #1C1F2A;
+  --color-cinema-accent: #E50914;
+  --color-cinema-accent-hover: #F6121D;
+}
+
+@layer base {
+  html {
+    background-color: #0B0C10;
+    color: #F5F6F8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select {
+    touch-action: manipulation;
+  }
+}
+
+/* Clean hidden scrollbars for horizontal Netflix rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* GPU-friendly offscreen card rendering for large mobile/iPad grids */
+.card-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: 220px 210px;
+}
+
+/* Safe area padding for iOS/iPadOS notch & home indicator */
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
